@@ -87,7 +87,7 @@ function FieldGuideButton({ totalSpecies, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="group relative w-full overflow-hidden rounded-[18px] border border-[#3D5244] bg-gradient-to-br from-[#2E3E34] via-[#2A382F] to-[#212D25] text-left shadow-[0_12px_28px_rgba(0,0,0,0.36)] transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#55705E] focus:outline-none"
+      className="group relative w-full overflow-hidden rounded-[18px] border border-[#3D5244]/85 bg-[#2A382F]/85 text-left shadow-[0_12px_28px_rgba(0,0,0,0.36)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#55705E] hover:bg-[#2F4035]/90 focus:outline-none"
     >
       {!imgFailed && (
         <img
@@ -189,22 +189,23 @@ export default function CitizenView({
     <div className="flex h-screen flex-col overflow-hidden bg-[#18221C] text-[#DCE4DC]">
       <Header role="citizen" onSignOut={onSignOut} ambience={ambience} />
 
-      {/* Main 75 / 25 Split Workspace */}
-      <div className="flex min-h-0 flex-1 overflow-hidden">
-        {/* Left — Primary Action Stage (75% width) */}
-        <section className="relative flex min-w-0 flex-1 items-center justify-center overflow-hidden p-10 sm:p-14">
-          {/* Scenic Rocky Scrub Hill, Lake, Bushes, Vines & Leaf Particles */}
-          <ForestAtmosphere isHovered={isHeroHovered} gustTrigger={gustTrigger} />
+      {/* Main 75 / 25 Split Workspace with Full-Viewport Scenery Backdrop */}
+      <div className="relative flex min-h-0 flex-1 overflow-hidden">
+        {/* Expanded Full-Viewport Background Scenery behind both 75% stage and translucent rail */}
+        <ForestAtmosphere isHovered={isHeroHovered} gustTrigger={gustTrigger} />
 
-          {/* Subtle Canopy Vignette to ground the card calmly inside the scene */}
-          <div
-            className="pointer-events-none absolute inset-0 z-[3]"
-            style={{
-              background:
-                'radial-gradient(ellipse 66% 64% at 50% 50%, rgba(20, 29, 24, 0.45) 0%, rgba(20, 29, 24, 0.22) 55%, rgba(20, 29, 24, 0) 100%), linear-gradient(180deg, rgba(20, 29, 24, 0.2) 0%, rgba(20, 29, 24, 0.08) 45%, rgba(20, 29, 24, 0.34) 100%)',
-            }}
-            aria-hidden="true"
-          />
+        {/* Subtle Canopy Vignette to ground the hero card calmly inside the scene */}
+        <div
+          className="pointer-events-none absolute inset-0 z-[3]"
+          style={{
+            background:
+              'radial-gradient(ellipse 66% 64% at 38% 50%, rgba(20, 29, 24, 0.45) 0%, rgba(20, 29, 24, 0.22) 55%, rgba(20, 29, 24, 0) 100%), linear-gradient(180deg, rgba(20, 29, 24, 0.2) 0%, rgba(20, 29, 24, 0.08) 45%, rgba(20, 29, 24, 0.34) 100%)',
+          }}
+          aria-hidden="true"
+        />
+
+        {/* Left — Primary Action Stage (75% width) */}
+        <section className="relative z-10 flex min-w-0 flex-1 items-center justify-center overflow-hidden p-10 sm:p-14">
 
           {/* Whole-Card Hover Container */}
           <motion.div
@@ -292,25 +293,25 @@ export default function CitizenView({
           </motion.div>
         </section>
 
-        {/* Right — Vertical Citizen Panel (25% width, lighter calm sage tone) */}
+        {/* Right — Frosted Translucent Citizen Panel (25% width) */}
         <aside
           aria-label="My Reports and Field Journal"
-          className="hidden w-[25%] min-w-[300px] max-w-[380px] shrink-0 flex-col border-l border-[#4E6B5A] bg-[#344A3D] md:flex"
+          className="relative z-10 hidden w-[25%] min-w-[300px] max-w-[380px] shrink-0 flex-col border-l border-[#3E5446]/60 bg-[#18221C]/88 backdrop-blur-md md:flex md:bg-[#18221C]/72"
         >
           {/* Upper Half — My Previous Reports */}
           <div className="flex min-h-0 flex-1 flex-col">
-            <div className="flex shrink-0 items-center justify-between border-b border-[#4E6B5A] bg-[#3D5748] px-4 py-3">
+            <div className="flex shrink-0 items-center justify-between border-b border-[#3E5446]/55 bg-[#212E26]/70 px-4 py-3">
               <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D1E0D5]">
                 My Reports
               </span>
-              <span className="rounded-full border border-[#5B7A67] bg-[#2C3F34] px-2 py-0.5 font-mono text-[10px] font-medium text-[#EEF4EE]">
+              <span className="rounded-full border border-[#4E6B5A]/70 bg-[#18221C]/75 px-2 py-0.5 font-mono text-[10px] font-medium text-[#EEF4EE] tabular-nums">
                 {sortedTickets.length}
               </span>
             </div>
 
             <div className="flex-1 space-y-2.5 overflow-y-auto p-4">
               {sortedTickets.length === 0 ? (
-                <div className="flex h-full flex-col items-center justify-center rounded-[16px] border border-dashed border-[#35473C] px-4 py-8 text-center">
+                <div className="flex h-full flex-col items-center justify-center rounded-[16px] border border-dashed border-[#3E5446]/70 bg-[#212E26]/45 px-4 py-8 text-center">
                   <p className="font-serif text-base text-[#DCE4DC]">
                     No reports submitted yet.
                   </p>
@@ -334,21 +335,21 @@ export default function CitizenView({
                           setSelectedReport(ticket);
                         }
                       }}
-                      className="flex w-full min-w-0 cursor-pointer items-start gap-2.5 overflow-hidden rounded-[16px] border border-[#3B5345] bg-[#24342B] p-3 text-left transition-colors hover:border-[#5E7A67] hover:bg-[#2B3E33]"
+                      className="flex w-full min-w-0 cursor-pointer items-start gap-2.5 overflow-hidden rounded-[16px] border border-[#35473C]/80 bg-[#212E26]/75 p-3 text-left transition-colors hover:border-[#5E7A67] hover:bg-[#27362D]/85"
                     >
-                      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#35473C] bg-[#18221C]">
+                      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#35473C]/80 bg-[#18221C]/80">
                         <ReportCategoryIcon category={ticket.category} />
                       </div>
 
                       <div className="min-w-0 flex-1 overflow-hidden">
-                        <div className="flex min-w-0 items-center justify-between gap-1.5 overflow-hidden">
+                        <div className="flex min-w-0 flex-wrap items-center justify-between gap-1.5 overflow-hidden">
                           <PriorityStamp
                             priority={urgency.tier}
                             precautionary={ticket.isPrecautionaryP1}
                           />
-                          <div className="flex min-w-0 shrink items-center gap-1 overflow-hidden">
+                          <div className="flex min-w-0 shrink-0 items-center gap-1">
                             <span
-                              className={`shrink-0 rounded-full border px-1.5 py-0.5 font-mono text-[8.5px] font-medium uppercase leading-none tracking-[0.06em] ${
+                              className={`shrink-0 whitespace-nowrap rounded-full border px-1.5 py-0.5 font-mono text-[8.5px] font-medium uppercase leading-none tracking-[0.06em] ${
                                 STATUS_BADGE[ticket.status] || STATUS_BADGE.Open
                               }`}
                             >
@@ -367,7 +368,7 @@ export default function CitizenView({
                                 }
                               }}
                               aria-label={isConfirming ? `Confirm delete ${ticket.speciesName}` : `Delete ${ticket.speciesName}`}
-                              className={`shrink-0 rounded-full border px-1.5 py-0.5 font-mono text-[9px] transition-colors ${
+                              className={`shrink-0 whitespace-nowrap rounded-full border px-1.5 py-0.5 font-mono text-[9px] transition-colors ${
                                 isConfirming
                                   ? 'border-[#B86B66] bg-[#B86B66] text-[#111A14]'
                                   : 'border-transparent text-[#93A398] hover:border-[#B86B66]/50 hover:bg-[#B86B66]/15 hover:text-[#DF9C97]'
@@ -382,12 +383,12 @@ export default function CitizenView({
                           {ticket.speciesName}
                         </h3>
 
-                        <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-[#93A398]">
+                        <div className="mt-1 flex min-w-0 items-center justify-between gap-2 text-[11px] text-[#93A398]">
                           <span className="inline-flex min-w-0 items-center gap-1 truncate">
                             <MapPin className="h-3 w-3 shrink-0 text-[#638D72]" />
                             <span className="truncate">{ticket.locality}</span>
                           </span>
-                          <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px]">
+                          <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-mono text-[10px] tabular-nums">
                             <Clock className="h-2.5 w-2.5" />
                             {formatRelativeTime(ticket.createdAt, nowMs)}
                           </span>
@@ -400,8 +401,8 @@ export default function CitizenView({
             </div>
           </div>
 
-          {/* Lower Half — Distinct Leather Field Guidebook Button */}
-          <div className="shrink-0 border-t border-[#4E6B5A] bg-[#344A3D] p-4">
+          {/* Lower Half — Semi-Translucent Aged-Moss Field Guidebook Button */}
+          <div className="shrink-0 border-t border-[#3E5446]/55 bg-[#18221C]/45 p-4">
             <FieldGuideButton
               totalSpecies={speciesList.length}
               onClick={() => setIsBookshelfOpen(true)}
@@ -411,7 +412,7 @@ export default function CitizenView({
       </div>
 
       {/* Mobile compact Field Journal trigger (< md) */}
-      <div className="shrink-0 border-t border-[#35473C] bg-[#212E26] px-4 py-3 md:hidden">
+      <div className="relative z-10 shrink-0 border-t border-[#3E5446]/60 bg-[#18221C]/88 px-4 py-3 backdrop-blur-md md:hidden">
         <button
           type="button"
           onClick={() => setIsBookshelfOpen(true)}

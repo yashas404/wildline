@@ -416,6 +416,31 @@ export default function BookshelfModal({
   const [flipDirection, setFlipDirection] = useState(1);
   const [turningLeaf, setTurningLeaf] = useState(null); // { id, dir }
   const timersRef = useRef([]);
+  const touchStartRef = useRef(null);
+
+  const handleTouchStart = (e) => {
+    const touch = e.touches?.[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (e) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    const touch = e.changedTouches?.[0];
+    if (!start || !touch) return;
+
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    // Ignore vertical scrolls or tiny taps
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+
+    if (dx < 0) {
+      goToSpread(spreadIndex + 1, 1);
+    } else {
+      goToSpread(spreadIndex - 1, -1);
+    }
+  };
 
   const goToSpread = (nextIdx, dir) => {
     const clamped = Math.max(0, Math.min(totalSpreads - 1, nextIdx));
@@ -683,7 +708,7 @@ export default function BookshelfModal({
                       : { opacity: 0, scale: 0.9, scaleX: 0.72 }
                   }
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex min-h-0 flex-1 flex-col overflow-hidden px-4 py-3 sm:px-5 sm:py-3.5"
+                  className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-3 sm:px-5 sm:py-3.5 md:overflow-hidden"
                 >
                   {/* Compact Search Bar Above the Open Book */}
                   <div className="mb-2.5 flex shrink-0 flex-wrap items-center justify-between gap-3">
@@ -712,7 +737,9 @@ export default function BookshelfModal({
                   ) : (
                     /* Hardcover-Framed Open 2-Page Spread */
                     <div
-                      className={`rounded-[16px] border p-2.5 shadow-[0_14px_30px_rgba(30,42,34,0.16)] sm:p-3 ${
+                      onTouchStart={handleTouchStart}
+                      onTouchEnd={handleTouchEnd}
+                      className={`touch-pan-y rounded-[16px] border p-2.5 shadow-[0_14px_30px_rgba(30,42,34,0.16)] sm:p-3 ${
                         activeBook?.frameClass || 'bg-[#DCE4DC] border-[#27372D]'
                       }`}
                       style={{ perspective: '1600px' }}
@@ -799,34 +826,40 @@ export default function BookshelfModal({
                     </div>
                   )}
 
-                  {/* Spread Pagination Controls */}
-                  <div className="mt-2.5 flex shrink-0 items-center justify-between gap-3">
+                  {/* Spread Pagination Controls (Accessible Mobile + Desktop) */}
+                  <nav
+                    aria-label="Field journal page navigation"
+                    className="mt-3 flex shrink-0 items-center justify-between gap-2 pb-1 sm:mt-2.5"
+                  >
                     <button
                       type="button"
                       disabled={spreadIndex === 0}
+                      aria-label="Previous page"
                       onClick={() => goToSpread(spreadIndex - 1, -1)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#35473C] bg-[#212E26] px-4 py-1.5 text-xs font-medium text-[#DCE4DC] transition-colors hover:border-[#638D72] disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#35473C] bg-[#212E26] px-3.5 py-2 text-xs font-medium text-[#DCE4DC] transition-colors hover:border-[#638D72] disabled:cursor-not-allowed disabled:opacity-40 sm:px-4 sm:py-1.5"
                     >
-                      <ArrowLeft className="h-3.5 w-3.5" />
-                      <span>Previous</span>
+                      <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
+                      <span>Previous Page</span>
                     </button>
 
-                    <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#93A398]">
-                      Pages {String(spreadIndex * 2 + 1).padStart(2, '0')}–
-                      {String(Math.min(filteredSpecies.length, spreadIndex * 2 + 2)).padStart(2, '0')} of{' '}
-                      {filteredSpecies.length}
+                    <span
+                      aria-live="polite"
+                      className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.1em] text-[#93A398] tabular-nums"
+                    >
+                      Page {spreadIndex + 1} of {totalSpreads}
                     </span>
 
                     <button
                       type="button"
                       disabled={spreadIndex >= totalSpreads - 1}
+                      aria-label="Next page"
                       onClick={() => goToSpread(spreadIndex + 1, 1)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#35473C] bg-[#212E26] px-4 py-1.5 text-xs font-medium text-[#DCE4DC] transition-colors hover:border-[#638D72] disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#35473C] bg-[#212E26] px-3.5 py-2 text-xs font-medium text-[#DCE4DC] transition-colors hover:border-[#638D72] disabled:cursor-not-allowed disabled:opacity-40 sm:px-4 sm:py-1.5"
                     >
-                      <span>Next</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <span>Next Page</span>
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                     </button>
-                  </div>
+                  </nav>
                 </motion.div>
               )}
             </AnimatePresence>
