@@ -102,7 +102,7 @@ export default function LandingPage({ onLogin }) {
       </motion.button>
 
       {/* UI Overlay Aligned Around Open Spaces Above & Below the Horizontal Branch */}
-      <main className="relative z-20 flex min-h-screen w-full flex-col items-center justify-between px-6 pb-[10vh] pt-[14vh] sm:pb-[12vh] sm:pt-[15vh]">
+      <main className="relative z-20 flex min-h-screen w-full flex-col items-center justify-between px-6 pb-[8vh] pt-[12vh] sm:pb-[11vh] sm:pt-[14vh]">
         {/* Center Upper: Floating Editorial Serif Title + Subtitle */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
@@ -110,10 +110,10 @@ export default function LandingPage({ onLogin }) {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="select-none text-center"
         >
-          <h1 className="font-serif text-6xl font-medium leading-none tracking-[-0.02em] text-[#273B30] sm:text-7xl md:text-8xl">
+          <h1 className="font-serif text-6xl font-medium leading-none tracking-[-0.02em] text-[#223027] sm:text-7xl md:text-8xl">
             WildLine
           </h1>
-          <p className="mt-2.5 text-xs font-normal tracking-[0.01em] text-black sm:text-sm">
+          <p className="mt-3 text-sm font-medium tracking-[0.01em] text-[#223027] sm:text-base">
             Calm wildlife triage, live dispatch, and an open-book field journal.
           </p>
         </motion.div>
@@ -124,7 +124,7 @@ export default function LandingPage({ onLogin }) {
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full max-w-[300px] space-y-5"
+          className="w-full max-w-[320px] space-y-5"
         >
           <div>
             <input
@@ -136,7 +136,7 @@ export default function LandingPage({ onLogin }) {
               }}
               placeholder="Email"
               aria-label="Citizen Email"
-              className="w-full border-0 border-b border-[#273B30]/45 bg-transparent px-0.5 py-2 text-sm text-[#273B30] placeholder:text-[#5A6960]/90 outline-none transition-colors focus:border-[#273B30]"
+              className="w-full border-0 border-b border-[#4E6154] bg-transparent px-0.5 py-2 text-base font-medium text-[#223027] placeholder:text-[#44564A] outline-none transition-colors focus:border-[#223027] sm:text-lg"
             />
           </div>
 
@@ -150,29 +150,29 @@ export default function LandingPage({ onLogin }) {
               }}
               placeholder="Password"
               aria-label="Citizen Password"
-              className="w-full border-0 border-b border-[#273B30]/45 bg-transparent px-0.5 py-2 text-sm text-[#273B30] placeholder:text-[#5A6960]/90 outline-none transition-colors focus:border-[#273B30]"
+              className="w-full border-0 border-b border-[#4E6154] bg-transparent px-0.5 py-2 text-base font-medium text-[#223027] placeholder:text-[#44564A] outline-none transition-colors focus:border-[#223027] sm:text-lg"
             />
           </div>
 
           {citizenError && (
-            <p className="text-center font-mono text-[10px] text-[#94524E]">
+            <p className="text-center font-mono text-xs text-[#94524E]">
               {citizenError}
             </p>
           )}
 
           <button
             type="submit"
-            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#273B30] px-6 py-3 text-sm font-medium text-[#E6EBE4] transition-colors hover:bg-[#365341]"
+            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#273B30] px-6 py-3.5 text-base font-medium text-[#E6EBE4] transition-colors hover:bg-[#365341]"
           >
             <span>Continue as Citizen</span>
             <ArrowRight className="h-4 w-4" />
           </button>
 
-          <div className="pt-0.5 text-center">
+          <div className="pt-2.5 text-center">
             <button
               type="button"
               onClick={fillCitizenDemo}
-              className="font-mono text-[11px] tracking-[0.02em] text-[#5A6960] transition-colors hover:text-[#273B30]"
+              className="font-mono text-sm tracking-[0.02em] text-[#3B4D41] transition-colors hover:text-[#223027] sm:text-base"
               title="Click to auto-fill demo credentials"
             >
               {DEMO_ACCOUNTS.citizen.email} / {DEMO_ACCOUNTS.citizen.password}

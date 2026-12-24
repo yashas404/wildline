@@ -372,7 +372,7 @@ export default function ForestAtmosphere({ isHovered = false, gustTrigger = 0 })
           }
         }
         .wl-tongue-flick {
-          transform-origin: 822px 212px;
+          transform-origin: 54px 206px;
           animation: wl-tongue-flick 3.6s ease-in-out infinite;
         }
         .wl-gusting .wl-vine-sway,
@@ -597,76 +597,93 @@ export default function ForestAtmosphere({ isHovered = false, gustTrigger = 0 })
             <circle cx="1152" cy="672" r="2.2" fill="#D98B6F" />
           </g>
 
-          {/* Hanging Vines framing top-left */}
-          <g className="wl-vine-sway" fill="none" stroke="#2D4A32" strokeWidth="2.2" strokeLinecap="round">
-            <path d="M58 -8 C66 64, 48 128, 72 198 C82 228, 68 258, 78 292" />
-            <path d="M118 -8 C108 52, 128 102, 112 162" />
-            <g fill="#3E6343" stroke="none">
-              <ellipse cx="56" cy="48" rx="10" ry="5" transform="rotate(-32 56 48)" />
-              <ellipse cx="72" cy="88" rx="11" ry="5" transform="rotate(28 72 88)" />
-              <ellipse cx="52" cy="138" rx="10" ry="5" transform="rotate(-28 52 138)" />
-              <ellipse cx="74" cy="186" rx="11" ry="5" transform="rotate(24 74 186)" />
-              <ellipse cx="64" cy="236" rx="9" ry="4.5" transform="rotate(-36 64 236)" />
-              <ellipse cx="114" cy="54" rx="9" ry="4.5" transform="rotate(26 114 54)" />
-              <ellipse cx="122" cy="108" rx="10" ry="4.5" transform="rotate(-22 122 108)" />
-              <ellipse cx="110" cy="152" rx="8" ry="4" transform="rotate(22 110 152)" />
-            </g>
+        </svg>
+
+        {/* Left Hanging Vines — anchored cleanly at top-0 so never clipped at any aspect ratio */}
+        <svg
+          viewBox="0 0 180 340"
+          className="wl-vine-sway pointer-events-none absolute left-2 top-0 h-60 w-32 overflow-visible sm:left-4 sm:h-80 sm:w-44"
+        >
+          <g fill="none" stroke="#223A27" strokeWidth="2.4" strokeLinecap="round">
+            <path d="M54 0 C64 72, 42 142, 68 220 C78 256, 62 288, 72 326" />
+            <path d="M114 0 C102 60, 126 118, 108 188" />
           </g>
+          <g fill="#2F5235">
+            <ellipse cx="52" cy="52" rx="11" ry="5.5" transform="rotate(-32 52 52)" />
+            <ellipse cx="68" cy="96" rx="12" ry="5.5" transform="rotate(28 68 96)" />
+            <ellipse cx="48" cy="148" rx="11" ry="5.5" transform="rotate(-28 48 148)" />
+            <ellipse cx="68" cy="202" rx="12" ry="5.5" transform="rotate(24 68 202)" />
+            <ellipse cx="60" cy="256" rx="10" ry="5" transform="rotate(-34 60 256)" />
+            <ellipse cx="70" cy="306" rx="9" ry="4.5" transform="rotate(22 70 306)" />
+            <ellipse cx="110" cy="58" rx="10" ry="5" transform="rotate(26 110 58)" />
+            <ellipse cx="118" cy="116" rx="11" ry="5" transform="rotate(-22 118 116)" />
+            <ellipse cx="106" cy="168" rx="9" ry="4.5" transform="rotate(24 106 168)" />
+          </g>
+        </svg>
 
-          {/* Hanging Vines framing right side of visible 75% stage + Bamboo Pit Viper cleanly wrapped */}
-          <g className="wl-vine-sway-slow" fill="none" stroke="#2D4A32" strokeWidth="2.2" strokeLinecap="round">
-            {/* Back coils of Bamboo Pit Viper passing BEHIND the vine (x centered around 856) */}
-            <path d="M846 82 C834 90, 834 102, 850 108" stroke="#3F7039" strokeWidth="7.2" />
-            <path d="M859 124 C842 132, 840 146, 854 154" stroke="#3F7039" strokeWidth="7.4" />
-            <path d="M852 166 C834 174, 832 188, 846 196" stroke="#3F7039" strokeWidth="7" />
+        {/* Right Hanging Vines + Coiled Bamboo Pit Viper — anchored cleanly inside upper corner of visible 75% stage */}
+        <svg
+          viewBox="0 0 180 340"
+          className="wl-vine-sway-slow pointer-events-none absolute right-2 top-0 h-60 w-32 overflow-visible sm:h-80 sm:w-44 md:right-[26%]"
+        >
+          <g fill="none" strokeLinecap="round">
+            {/* Back coils of Bamboo Pit Viper passing BEHIND the main vine */}
+            <path d="M84 96 C66 104, 66 118, 86 126" stroke="#2D5429" strokeWidth="8.2" />
+            <path d="M98 140 C74 150, 72 164, 92 174" stroke="#2D5429" strokeWidth="8.4" />
+            <path d="M90 184 C70 192, 68 204, 82 210" stroke="#2D5429" strokeWidth="7.8" />
 
-            {/* Actual hanging vines */}
-            <path d="M856 -8 C846 58, 866 118, 842 188 C834 218, 850 252, 840 284" />
-            <path d="M796 -8 C808 46, 788 96, 802 146" />
+            {/* Hanging vines */}
+            <path d="M94 0 C82 68, 108 134, 82 210 C72 246, 88 280, 78 318" stroke="#223A27" strokeWidth="2.4" />
+            <path d="M142 0 C130 52, 150 104, 134 162" stroke="#223A27" strokeWidth="2.2" />
 
             {/* Vine leaves */}
-            <g fill="#3E6343" stroke="none">
-              <ellipse cx="854" cy="46" rx="10" ry="5" transform="rotate(30 854 46)" />
-              <ellipse cx="840" cy="96" rx="11" ry="5" transform="rotate(-24 840 96)" />
-              <ellipse cx="856" cy="146" rx="10" ry="5" transform="rotate(28 856 146)" />
-              <ellipse cx="836" cy="198" rx="10" ry="4.5" transform="rotate(-30 836 198)" />
-              <ellipse cx="848" cy="248" rx="9" ry="4.5" transform="rotate(24 848 248)" />
-              <ellipse cx="802" cy="52" rx="9" ry="4.5" transform="rotate(-26 802 52)" />
-              <ellipse cx="792" cy="102" rx="10" ry="4.5" transform="rotate(22 792 102)" />
-              <ellipse cx="804" cy="142" rx="8" ry="4" transform="rotate(-20 804 142)" />
+            <g fill="#2F5235">
+              <ellipse cx="92" cy="48" rx="11" ry="5.2" transform="rotate(30 92 48)" />
+              <ellipse cx="78" cy="106" rx="12" ry="5.2" transform="rotate(-24 78 106)" />
+              <ellipse cx="96" cy="162" rx="11" ry="5.2" transform="rotate(28 96 162)" />
+              <ellipse cx="78" cy="236" rx="10" ry="5" transform="rotate(-28 78 236)" />
+              <ellipse cx="86" cy="292" rx="9" ry="4.5" transform="rotate(24 86 292)" />
+              <ellipse cx="140" cy="54" rx="10" ry="4.8" transform="rotate(-26 140 54)" />
+              <ellipse cx="136" cy="108" rx="10.5" ry="4.8" transform="rotate(22 136 108)" />
+              <ellipse cx="134" cy="150" rx="8.5" ry="4.2" transform="rotate(-22 134 150)" />
             </g>
 
+            {/* Tapered tail curving cleanly along upper vine */}
+            <path d="M84 82 C80 72, 86 64, 92 56" stroke="#477E3E" strokeWidth="4.4" />
+
             {/* Front coils of Bamboo Pit Viper wrapping IN FRONT of the vine */}
-            <path d="M846 68 C864 74, 864 80, 846 82" stroke="#5A9A4F" strokeWidth="7.2" />
-            <path d="M850 108 C868 112, 870 120, 859 124" stroke="#5A9A4F" strokeWidth="7.4" />
-            <path d="M854 154 C867 158, 866 164, 852 166" stroke="#5A9A4F" strokeWidth="7" />
+            <path d="M84 82 C104 88, 104 94, 84 96" stroke="#5A9A4F" strokeWidth="8.2" />
+            <path d="M86 126 C108 130, 110 136, 98 140" stroke="#5A9A4F" strokeWidth="8.4" />
+            <path d="M92 174 C108 178, 106 182, 90 184" stroke="#5A9A4F" strokeWidth="7.8" />
             {/* Thin pale cream lateral stripe across front coils */}
-            <path d="M848 71 C861 75, 861 79, 848 81 M852 111 C865 114, 867 119, 858 123 M854 156 C863 159, 863 163, 853 165" stroke="#DDE6A8" strokeWidth="1" opacity="0.65" />
-
-            {/* Tapered tail curving up vine */}
-            <path d="M846 68 C842 60, 848 54, 852 48" stroke="#4D8A44" strokeWidth="4" />
-
-            {/* Neck & Triangular Bamboo Pit Viper Head resting off vine */}
-            <path d="M846 196 C840 200, 834 204, 830 207" stroke="#5E9E52" strokeWidth="6.4" />
-            {/* Continuously waving forked red tongue */}
             <path
-              d="M822 212 L809 215 M809 215 L804 212 M809 215 L805 219"
-              stroke="#B84B47"
+              d="M86 85 C100 89, 100 93, 86 95 M88 129 C104 132, 106 136, 96 139 M92 176 C104 179, 102 182, 89 184"
+              stroke="#E2EBB2"
               strokeWidth="1.2"
+              opacity="0.72"
+            />
+
+            {/* Neck & Triangular Bamboo Pit Viper Head */}
+            <path d="M82 210 C75 208, 69 206, 65 205" stroke="#5E9E52" strokeWidth="6.8" />
+            {/* Waving forked red tongue */}
+            <path
+              d="M54 206 L38 209 M38 209 L32 206 M38 209 L33 213"
+              stroke="#B84B47"
+              strokeWidth="1.35"
               className="wl-tongue-flick"
             />
             <path
-              d="M835 201 C840 205, 839 213, 831 216 C826 218, 821 216, 818 212 C821 206, 827 201, 835 201 Z"
+              d="M69 197 C74 202, 72 212, 63 214 C57 215, 52 212, 50 207 C53 200, 61 196, 69 197 Z"
               fill="#67A858"
-              stroke="#2A4D27"
-              strokeWidth="1"
+              stroke="#203C1E"
+              strokeWidth="1.2"
               strokeLinejoin="round"
             />
             {/* Golden-amber slit eye */}
-            <circle cx="828.5" cy="208.5" r="2.2" fill="#DFC05B" stroke="#2A4D27" strokeWidth="0.6" />
-            <ellipse cx="828.5" cy="208.5" rx="0.55" ry="1.7" fill="#18221A" />
+            <circle cx="62" cy="204.5" r="2.5" fill="#DFC05B" stroke="#203C1E" strokeWidth="0.65" />
+            <ellipse cx="62" cy="204.5" rx="0.6" ry="1.9" fill="#18221A" />
             {/* Heat-sensing pit */}
-            <circle cx="822.8" cy="211.5" r="0.7" fill="#243820" />
+            <circle cx="55.2" cy="207.2" r="0.8" fill="#203C1E" />
           </g>
         </svg>
       </div>
