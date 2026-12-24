@@ -84,60 +84,71 @@ function FieldGuideButton({ totalSpecies, onClick }) {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="group relative w-full overflow-hidden rounded-[18px] border border-[#3D5244]/85 bg-[#2A382F]/85 text-left shadow-[0_12px_28px_rgba(0,0,0,0.36)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#55705E] hover:bg-[#2F4035]/90 focus:outline-none"
-    >
-      {!imgFailed && (
-        <img
-          src="/guide-cover.png"
-          alt="Field Journal cover"
-          onError={() => setImgFailed(true)}
-          className="h-32 w-full object-cover brightness-[0.88] contrast-[0.96]"
-        />
-      )}
+    <div className="relative w-full">
+      <button
+        type="button"
+        onClick={onClick}
+        className="group relative w-full overflow-hidden rounded-t-[16px] rounded-b-[10px] border border-[#4A3C2F]/80 border-b-4 border-b-[#4A3728]/90 bg-[#2A382F]/85 text-left shadow-[0_12px_28px_rgba(0,0,0,0.36)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#625040] hover:border-b-[#5B4533] hover:bg-[#2F4035]/90 focus:outline-none"
+      >
+        {!imgFailed && (
+          <img
+            src="/guide-cover.png"
+            alt="Field Journal cover"
+            onError={() => setImgFailed(true)}
+            className="h-32 w-full object-cover brightness-[0.88] contrast-[0.96]"
+          />
+        )}
 
-      {imgFailed && (
-        <div
-          className="relative flex min-h-[124px] overflow-hidden"
-          style={{
-            backgroundImage:
-              'radial-gradient(rgba(200, 211, 198, 0.06) 1px, transparent 1px)',
-            backgroundSize: '8px 8px',
-          }}
-        >
-          {/* Spine accent */}
-          <div className="w-3.5 shrink-0 border-r border-black/30 bg-[#1B251E]" />
-
-          <div className="relative flex flex-1 flex-col justify-between p-4 pr-8">
-            {/* Subtle stitched inner border */}
-            <div className="pointer-events-none absolute inset-2 rounded-[10px] border border-dashed border-[#9DB2A0]/30" />
-
-            <div className="relative z-10 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#9FB3A2]">
-              <BookOpen className="h-3.5 w-3.5 text-[#C8D3C6]" />
-              <span>Botanical Archive</span>
+        {imgFailed && (
+          <div
+            className="relative flex min-h-[124px] overflow-hidden"
+            style={{
+              backgroundImage:
+                'radial-gradient(rgba(200, 211, 198, 0.06) 1px, transparent 1px)',
+              backgroundSize: '8px 8px',
+            }}
+          >
+            {/* Spine & book-edge vertical dividers */}
+            <div className="flex shrink-0 border-r border-black/35 bg-[#1B251E]">
+              <div className="w-2.5 border-r border-[#4A3C2F]/45" />
+              <div className="w-1.5 border-r border-[#35473C]/50 bg-[#232F27]" />
             </div>
 
-            <div className="relative z-10 mt-2">
-              <div className="font-serif text-2xl font-medium leading-none tracking-tight text-[#D8E1D6]">
-                Field Journal
+            <div className="relative flex flex-1 flex-col justify-between p-4 pr-8">
+              {/* Subtle stitched inner border */}
+              <div className="pointer-events-none absolute inset-2 rounded-[10px] border border-dashed border-[#9DB2A0]/30" />
+
+              <div className="relative z-10 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#9FB3A2]">
+                <BookOpen className="h-3.5 w-3.5 text-[#C8D3C6]" />
+                <span>Botanical Archive</span>
               </div>
-              <div className="mt-1.5 text-xs font-medium text-[#B1C1B3]">
-                Browse {totalSpecies || 382} regional species →
+
+              <div className="relative z-10 mt-2">
+                <div className="font-serif text-2xl font-medium leading-none tracking-tight text-[#D8E1D6]">
+                  Field Journal
+                </div>
+                <div className="mt-1.5 text-xs font-medium text-[#B1C1B3]">
+                  Browse {totalSpecies || 382} regional species →
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Warm bookmark ribbon */}
-      <span
-        className="pointer-events-none absolute right-4 top-0 h-8 w-2.5 bg-[#B88B5A] shadow-sm transition-transform duration-200 group-hover:translate-y-0.5"
-        style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%)' }}
+        {/* Warm bookmark ribbon */}
+        <span
+          className="pointer-events-none absolute right-4 top-0 h-8 w-2.5 bg-[#B88B5A] shadow-sm transition-transform duration-200 group-hover:translate-y-0.5"
+          style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%)' }}
+          aria-hidden="true"
+        />
+      </button>
+
+      {/* Stepped wooden bookshelf ledge lip beneath the Field Journal */}
+      <div
+        className="mx-1 h-1.5 rounded-b-md border-x border-b border-[#3A2B1F]/80 bg-gradient-to-b from-[#5B4533]/85 to-[#3D2E22]/90 shadow-[0_4px_10px_rgba(0,0,0,0.35)]"
         aria-hidden="true"
       />
-    </button>
+    </div>
   );
 }
 

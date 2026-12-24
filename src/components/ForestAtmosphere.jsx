@@ -2,10 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 const BUTTERFLIES = [
-  { id: 1, top: '20%', left: '16%', wing: '#DFC487', accent: '#B89452', driftX: 28, driftY: -18, dur: 9.5, delay: 0 },
-  { id: 2, top: '28%', left: '80%', wing: '#D98B6F', accent: '#A85F47', driftX: -26, driftY: 20, dur: 11, delay: -2.2 },
-  { id: 3, top: '66%', left: '18%', wing: '#DCE8D5', accent: '#8FA88B', driftX: 24, driftY: -22, dur: 10.2, delay: -4.1 },
-  { id: 4, top: '64%', left: '82%', wing: '#C9D6DE', accent: '#7E98A6', driftX: -22, driftY: -16, dur: 12, delay: -1.4 },
+  { id: 1, top: '20%', left: '14%', wing: '#DFC487', accent: '#B89452', driftX: 28, driftY: -18, dur: 9.5, delay: 0 },
+  { id: 2, top: '28%', left: '66%', wing: '#D98B6F', accent: '#A85F47', driftX: -24, driftY: 20, dur: 11, delay: -2.2 },
+  { id: 3, top: '66%', left: '16%', wing: '#DCE8D5', accent: '#8FA88B', driftX: 24, driftY: -22, dur: 10.2, delay: -4.1 },
+  { id: 4, top: '62%', left: '62%', wing: '#C9D6DE', accent: '#7E98A6', driftX: -22, driftY: -16, dur: 12, delay: -1.4 },
+  { id: 5, top: '42%', left: '10%', wing: '#E6D6B0', accent: '#AE9768', driftX: 20, driftY: -14, dur: 13.2, delay: -3.5 },
+  { id: 6, top: '14%', left: '46%', wing: '#C8D9C5', accent: '#7D9878', driftX: -18, driftY: 16, dur: 12.6, delay: -5.1 },
 ];
 
 function InteractiveButterfly({ bf, prefersReducedMotion }) {
@@ -370,7 +372,7 @@ export default function ForestAtmosphere({ isHovered = false, gustTrigger = 0 })
           }
         }
         .wl-tongue-flick {
-          transform-origin: 1094px 212px;
+          transform-origin: 822px 212px;
           animation: wl-tongue-flick 3.6s ease-in-out infinite;
         }
         .wl-gusting .wl-vine-sway,
@@ -488,8 +490,8 @@ export default function ForestAtmosphere({ isHovered = false, gustTrigger = 0 })
             d="M0 645 C140 612, 285 648, 435 668 C610 692, 790 676, 945 642 C1050 620, 1135 595, 1200 610 L1200 720 L0 720 Z"
           />
 
-          {/* Two Proportionate Blackbucks on the bottom-right shoreline */}
-          <g transform="translate(886, 588) scale(0.92)" opacity="0.96">
+          {/* Two Proportionate Blackbucks grounded on the visible shoreline bank (left of frosted rail) */}
+          <g transform="translate(652, 608) scale(0.92)" opacity="0.96">
             {/* Soft ground contact shadows */}
             <ellipse cx="42" cy="64" rx="22" ry="3.2" fill="#2A3E2B" opacity="0.45" />
             <ellipse cx="104" cy="61" rx="20" ry="3" fill="#2A3E2B" opacity="0.42" />
@@ -611,60 +613,60 @@ export default function ForestAtmosphere({ isHovered = false, gustTrigger = 0 })
             </g>
           </g>
 
-          {/* Hanging Vines framing top-right + Bamboo Pit Viper wrapped around the vine */}
+          {/* Hanging Vines framing right side of visible 75% stage + Bamboo Pit Viper cleanly wrapped */}
           <g className="wl-vine-sway-slow" fill="none" stroke="#2D4A32" strokeWidth="2.2" strokeLinecap="round">
-            {/* Back coils of Bamboo Pit Viper passing BEHIND the vine */}
-            <path d="M1118 82 C1106 90, 1106 102, 1122 108" stroke="#3F7039" strokeWidth="7.2" />
-            <path d="M1131 124 C1114 132, 1112 146, 1126 154" stroke="#3F7039" strokeWidth="7.4" />
-            <path d="M1124 166 C1106 174, 1104 188, 1118 196" stroke="#3F7039" strokeWidth="7" />
+            {/* Back coils of Bamboo Pit Viper passing BEHIND the vine (x centered around 856) */}
+            <path d="M846 82 C834 90, 834 102, 850 108" stroke="#3F7039" strokeWidth="7.2" />
+            <path d="M859 124 C842 132, 840 146, 854 154" stroke="#3F7039" strokeWidth="7.4" />
+            <path d="M852 166 C834 174, 832 188, 846 196" stroke="#3F7039" strokeWidth="7" />
 
             {/* Actual hanging vines */}
-            <path d="M1128 -8 C1118 58, 1138 118, 1114 188 C1106 218, 1122 252, 1112 284" />
-            <path d="M1066 -8 C1078 46, 1058 96, 1072 146" />
+            <path d="M856 -8 C846 58, 866 118, 842 188 C834 218, 850 252, 840 284" />
+            <path d="M796 -8 C808 46, 788 96, 802 146" />
 
             {/* Vine leaves */}
             <g fill="#3E6343" stroke="none">
-              <ellipse cx="1126" cy="46" rx="10" ry="5" transform="rotate(30 1126 46)" />
-              <ellipse cx="1112" cy="96" rx="11" ry="5" transform="rotate(-24 1112 96)" />
-              <ellipse cx="1128" cy="146" rx="10" ry="5" transform="rotate(28 1128 146)" />
-              <ellipse cx="1108" cy="198" rx="10" ry="4.5" transform="rotate(-30 1108 198)" />
-              <ellipse cx="1120" cy="248" rx="9" ry="4.5" transform="rotate(24 1120 248)" />
-              <ellipse cx="1072" cy="52" rx="9" ry="4.5" transform="rotate(-26 1072 52)" />
-              <ellipse cx="1062" cy="102" rx="10" ry="4.5" transform="rotate(22 1062 102)" />
-              <ellipse cx="1074" cy="142" rx="8" ry="4" transform="rotate(-20 1074 142)" />
+              <ellipse cx="854" cy="46" rx="10" ry="5" transform="rotate(30 854 46)" />
+              <ellipse cx="840" cy="96" rx="11" ry="5" transform="rotate(-24 840 96)" />
+              <ellipse cx="856" cy="146" rx="10" ry="5" transform="rotate(28 856 146)" />
+              <ellipse cx="836" cy="198" rx="10" ry="4.5" transform="rotate(-30 836 198)" />
+              <ellipse cx="848" cy="248" rx="9" ry="4.5" transform="rotate(24 848 248)" />
+              <ellipse cx="802" cy="52" rx="9" ry="4.5" transform="rotate(-26 802 52)" />
+              <ellipse cx="792" cy="102" rx="10" ry="4.5" transform="rotate(22 792 102)" />
+              <ellipse cx="804" cy="142" rx="8" ry="4" transform="rotate(-20 804 142)" />
             </g>
 
             {/* Front coils of Bamboo Pit Viper wrapping IN FRONT of the vine */}
-            <path d="M1118 68 C1136 74, 1136 80, 1118 82" stroke="#5A9A4F" strokeWidth="7.2" />
-            <path d="M1122 108 C1140 112, 1142 120, 1131 124" stroke="#5A9A4F" strokeWidth="7.4" />
-            <path d="M1126 154 C1139 158, 1138 164, 1124 166" stroke="#5A9A4F" strokeWidth="7" />
+            <path d="M846 68 C864 74, 864 80, 846 82" stroke="#5A9A4F" strokeWidth="7.2" />
+            <path d="M850 108 C868 112, 870 120, 859 124" stroke="#5A9A4F" strokeWidth="7.4" />
+            <path d="M854 154 C867 158, 866 164, 852 166" stroke="#5A9A4F" strokeWidth="7" />
             {/* Thin pale cream lateral stripe across front coils */}
-            <path d="M1120 71 C1133 75, 1133 79, 1120 81 M1124 111 C1137 114, 1139 119, 1130 123 M1126 156 C1135 159, 1135 163, 1125 165" stroke="#DDE6A8" strokeWidth="1" opacity="0.65" />
+            <path d="M848 71 C861 75, 861 79, 848 81 M852 111 C865 114, 867 119, 858 123 M854 156 C863 159, 863 163, 853 165" stroke="#DDE6A8" strokeWidth="1" opacity="0.65" />
 
             {/* Tapered tail curving up vine */}
-            <path d="M1118 68 C1114 60, 1120 54, 1124 48" stroke="#4D8A44" strokeWidth="4" />
+            <path d="M846 68 C842 60, 848 54, 852 48" stroke="#4D8A44" strokeWidth="4" />
 
             {/* Neck & Triangular Bamboo Pit Viper Head resting off vine */}
-            <path d="M1118 196 C1112 200, 1106 204, 1102 207" stroke="#5E9E52" strokeWidth="6.4" />
+            <path d="M846 196 C840 200, 834 204, 830 207" stroke="#5E9E52" strokeWidth="6.4" />
             {/* Continuously waving forked red tongue */}
             <path
-              d="M1094 212 L1081 215 M1081 215 L1076 212 M1081 215 L1077 219"
+              d="M822 212 L809 215 M809 215 L804 212 M809 215 L805 219"
               stroke="#B84B47"
               strokeWidth="1.2"
               className="wl-tongue-flick"
             />
             <path
-              d="M1107 201 C1112 205, 1111 213, 1103 216 C1098 218, 1093 216, 1090 212 C1093 206, 1099 201, 1107 201 Z"
+              d="M835 201 C840 205, 839 213, 831 216 C826 218, 821 216, 818 212 C821 206, 827 201, 835 201 Z"
               fill="#67A858"
               stroke="#2A4D27"
               strokeWidth="1"
               strokeLinejoin="round"
             />
             {/* Golden-amber slit eye */}
-            <circle cx="1100.5" cy="208.5" r="2.2" fill="#DFC05B" stroke="#2A4D27" strokeWidth="0.6" />
-            <ellipse cx="1100.5" cy="208.5" rx="0.55" ry="1.7" fill="#18221A" />
+            <circle cx="828.5" cy="208.5" r="2.2" fill="#DFC05B" stroke="#2A4D27" strokeWidth="0.6" />
+            <ellipse cx="828.5" cy="208.5" rx="0.55" ry="1.7" fill="#18221A" />
             {/* Heat-sensing pit */}
-            <circle cx="1094.8" cy="211.5" r="0.7" fill="#243820" />
+            <circle cx="822.8" cy="211.5" r="0.7" fill="#243820" />
           </g>
         </svg>
       </div>
