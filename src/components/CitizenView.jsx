@@ -87,14 +87,14 @@ function FieldGuideButton({ totalSpecies, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="group relative w-full overflow-hidden rounded-[18px] border border-[#97AC8C] bg-gradient-to-br from-[#DCE7D2] via-[#CCDAC0] to-[#BCCEB0] text-left shadow-[0_12px_28px_rgba(0,0,0,0.4)] transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#B4C7A9] focus:outline-none"
+      className="group relative w-full overflow-hidden rounded-[18px] border border-[#3D5244] bg-gradient-to-br from-[#2E3E34] via-[#2A382F] to-[#212D25] text-left shadow-[0_12px_28px_rgba(0,0,0,0.36)] transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#55705E] focus:outline-none"
     >
       {!imgFailed && (
         <img
           src="/guide-cover.png"
           alt="Field Journal cover"
           onError={() => setImgFailed(true)}
-          className="h-32 w-full object-cover brightness-[0.95] contrast-[0.96]"
+          className="h-32 w-full object-cover brightness-[0.88] contrast-[0.96]"
         />
       )}
 
@@ -103,27 +103,27 @@ function FieldGuideButton({ totalSpecies, onClick }) {
           className="relative flex min-h-[124px] overflow-hidden"
           style={{
             backgroundImage:
-              'radial-gradient(rgba(30, 48, 34, 0.08) 1px, transparent 1px)',
+              'radial-gradient(rgba(200, 211, 198, 0.06) 1px, transparent 1px)',
             backgroundSize: '8px 8px',
           }}
         >
           {/* Spine accent */}
-          <div className="w-3.5 shrink-0 border-r border-[#7C9473]/60 bg-[#A5B89A]" />
+          <div className="w-3.5 shrink-0 border-r border-black/30 bg-[#1B251E]" />
 
           <div className="relative flex flex-1 flex-col justify-between p-4 pr-8">
             {/* Subtle stitched inner border */}
-            <div className="pointer-events-none absolute inset-2 rounded-[10px] border border-dashed border-[#4A6246]/45" />
+            <div className="pointer-events-none absolute inset-2 rounded-[10px] border border-dashed border-[#9DB2A0]/30" />
 
-            <div className="relative z-10 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#3E553C]">
-              <BookOpen className="h-3.5 w-3.5 text-[#1E3022]" />
+            <div className="relative z-10 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#9FB3A2]">
+              <BookOpen className="h-3.5 w-3.5 text-[#C8D3C6]" />
               <span>Botanical Archive</span>
             </div>
 
             <div className="relative z-10 mt-2">
-              <div className="font-serif text-2xl font-medium leading-none tracking-tight text-[#1E3022]">
+              <div className="font-serif text-2xl font-medium leading-none tracking-tight text-[#D8E1D6]">
                 Field Journal
               </div>
-              <div className="mt-1.5 text-xs font-medium text-[#364C35]">
+              <div className="mt-1.5 text-xs font-medium text-[#B1C1B3]">
                 Browse {totalSpecies || 382} regional species →
               </div>
             </div>
@@ -131,9 +131,9 @@ function FieldGuideButton({ totalSpecies, onClick }) {
         </div>
       )}
 
-      {/* Bookmark ribbon */}
+      {/* Warm bookmark ribbon */}
       <span
-        className="pointer-events-none absolute right-4 top-0 h-8 w-2.5 bg-[#9C664A] shadow-sm transition-transform duration-200 group-hover:translate-y-0.5"
+        className="pointer-events-none absolute right-4 top-0 h-8 w-2.5 bg-[#B88B5A] shadow-sm transition-transform duration-200 group-hover:translate-y-0.5"
         style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%)' }}
         aria-hidden="true"
       />
@@ -196,6 +196,16 @@ export default function CitizenView({
           {/* Scenic Rocky Scrub Hill, Lake, Bushes, Vines & Leaf Particles */}
           <ForestAtmosphere isHovered={isHeroHovered} gustTrigger={gustTrigger} />
 
+          {/* Subtle Canopy Vignette to ground the card calmly inside the scene */}
+          <div
+            className="pointer-events-none absolute inset-0 z-[3]"
+            style={{
+              background:
+                'radial-gradient(ellipse 66% 64% at 50% 50%, rgba(20, 29, 24, 0.45) 0%, rgba(20, 29, 24, 0.22) 55%, rgba(20, 29, 24, 0) 100%), linear-gradient(180deg, rgba(20, 29, 24, 0.2) 0%, rgba(20, 29, 24, 0.08) 45%, rgba(20, 29, 24, 0.34) 100%)',
+            }}
+            aria-hidden="true"
+          />
+
           {/* Whole-Card Hover Container */}
           <motion.div
             onHoverStart={() => setIsHeroHovered(true)}
@@ -212,43 +222,43 @@ export default function CitizenView({
               aria-hidden="true"
             />
 
-            {/* Four Subtle Outer Corner Brackets (8px outside corners) */}
+            {/* Four Subtle Outer Corner Brackets (cleanly outside card bounds) */}
             <span
-              className={`pointer-events-none absolute -left-2 -top-2 h-5 w-5 rounded-tl-[6px] border-l-2 border-t-2 transition-all duration-300 ${
+              className={`pointer-events-none absolute -left-2.5 -top-2.5 h-5 w-5 rounded-tl-[6px] border-l-2 border-t-2 transition-all duration-300 ${
                 isHeroHovered && !prefersReducedMotion
-                  ? '-translate-x-1.5 -translate-y-1.5 border-[#87AB93]'
-                  : 'border-[#4D6656]/70'
+                  ? '-translate-x-1 -translate-y-1 border-[#87AB93]'
+                  : 'border-[#55705E]/75'
               }`}
               aria-hidden="true"
             />
             <span
-              className={`pointer-events-none absolute -right-2 -top-2 h-5 w-5 rounded-tr-[6px] border-r-2 border-t-2 transition-all duration-300 ${
+              className={`pointer-events-none absolute -right-2.5 -top-2.5 h-5 w-5 rounded-tr-[6px] border-r-2 border-t-2 transition-all duration-300 ${
                 isHeroHovered && !prefersReducedMotion
-                  ? 'translate-x-1.5 -translate-y-1.5 border-[#87AB93]'
-                  : 'border-[#4D6656]/70'
+                  ? 'translate-x-1 -translate-y-1 border-[#87AB93]'
+                  : 'border-[#55705E]/75'
               }`}
               aria-hidden="true"
             />
             <span
-              className={`pointer-events-none absolute -bottom-2 -left-2 h-5 w-5 rounded-bl-[6px] border-b-2 border-l-2 transition-all duration-300 ${
+              className={`pointer-events-none absolute -bottom-2.5 -left-2.5 h-5 w-5 rounded-bl-[6px] border-b-2 border-l-2 transition-all duration-300 ${
                 isHeroHovered && !prefersReducedMotion
-                  ? '-translate-x-1.5 translate-y-1.5 border-[#87AB93]'
-                  : 'border-[#4D6656]/70'
+                  ? '-translate-x-1 translate-y-1 border-[#87AB93]'
+                  : 'border-[#55705E]/75'
               }`}
               aria-hidden="true"
             />
             <span
-              className={`pointer-events-none absolute -bottom-2 -right-2 h-5 w-5 rounded-br-[6px] border-b-2 border-r-2 transition-all duration-300 ${
+              className={`pointer-events-none absolute -bottom-2.5 -right-2.5 h-5 w-5 rounded-br-[6px] border-b-2 border-r-2 transition-all duration-300 ${
                 isHeroHovered && !prefersReducedMotion
-                  ? 'translate-x-1.5 translate-y-1.5 border-[#87AB93]'
-                  : 'border-[#4D6656]/70'
+                  ? 'translate-x-1 translate-y-1 border-[#87AB93]'
+                  : 'border-[#55705E]/75'
               }`}
               aria-hidden="true"
             />
 
             {/* Centered Dark Jungle Hero Card */}
-            <div className="relative rounded-[24px] border border-[#35473C] bg-[#212E26]/95 px-7 py-12 text-center shadow-[0_20px_50px_rgba(0,0,0,0.35)] backdrop-blur-[2px] transition-colors duration-300 group-hover:border-[#5E7A67] group-hover:bg-[#24332A] sm:px-14 sm:py-16">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#93A398]">
+            <div className="relative rounded-[24px] border border-[#35473C] bg-[#212E26]/95 px-7 py-12 text-center shadow-[0_20px_50px_rgba(0,0,0,0.38)] backdrop-blur-[2px] transition-colors duration-300 group-hover:border-[#5E7A67] group-hover:bg-[#24332A] sm:px-14 sm:py-16">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#93A398]">
                 Emergency Wildlife Triage
               </p>
 
@@ -264,7 +274,7 @@ export default function CitizenView({
                 <button
                   type="button"
                   onClick={() => openReport(null)}
-                  className="group/cta inline-flex min-w-[248px] items-center justify-center gap-2.5 rounded-2xl border border-[#9AC2A8]/40 bg-gradient-to-b from-[#6F9B7E] to-[#557E63] px-9 py-4 text-base font-semibold tracking-[0.01em] text-[#EBF2EC] shadow-[0_12px_32px_rgba(99,141,114,0.22),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#79A688] hover:to-[#5E896D] hover:shadow-[0_16px_38px_rgba(99,141,114,0.32),inset_0_1px_0_rgba(255,255,255,0.26)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9AC2A8]/70 active:scale-[0.98] sm:text-lg"
+                  className="group/cta inline-flex w-full max-w-md items-center justify-center gap-2.5 rounded-xl border border-[#9AC2A8]/40 bg-gradient-to-b from-[#6F9B7E] to-[#557E63] px-8 py-4 text-base font-semibold tracking-[0.01em] text-[#EBF2EC] shadow-[0_12px_32px_rgba(99,141,114,0.22),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#79A688] hover:to-[#5E896D] hover:shadow-[0_16px_38px_rgba(99,141,114,0.32),inset_0_1px_0_rgba(255,255,255,0.26)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9AC2A8]/70 active:scale-[0.98] sm:text-lg"
                 >
                   <span>Report Sighting</span>
                   <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover/cta:translate-x-1 group-focus-visible/cta:translate-x-1" />
