@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --wl-bg: #18221c;
+  --wl-surface: #212e26;
+  --wl-surface-hover: #27372d;
+  --wl-border: #35473c;
+  --wl-border-active: #5e7a67;
+  --wl-ink: #dce4dc;
+  --wl-muted: #93a398;
+  --wl-p1: #b86b66;
+  --wl-p2: #c2975b;
+  --wl-p3: #638d72;
+}
+
+@layer base {
+  html {
+    background-color: var(--wl-bg);
+    color: var(--wl-ink);
+    font-family: 'Source Sans 3', 'Plus Jakarta Sans', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--wl-bg);
+    background-image:
+      radial-gradient(rgba(220, 228, 220, 0.025) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(39, 59, 48, 0.12) 0%, rgba(18, 26, 21, 0.25) 100%);
+    background-size: 22px 22px, 100% 100%;
+  }
+
+  h1, h2, h3, .font-journal {
+    font-family: 'Newsreader', 'Lora', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Floating moss/lichen spore particles around Report Sighting hero box */
+@keyframes wl-spore-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(var(--wl-dx, 6px), var(--wl-dy, -14px), 0);
+  }
+}
+
+.wl-spore {
+  animation-name: wl-spore-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wl-spore {
+    animation: none !important;
+  }
+}
+
+/* Moody dark-jungle CSS filter for Leaflet OpenStreetMap tiles */
+.wildline-map .leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(155deg) brightness(0.78) contrast(0.98) saturate(0.55);
+}
+
+.wildline-map.leaflet-container {
+  background: #18221c;
+  font-family: 'Source Sans 3', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.wildline-map .leaflet-control-zoom a {
+  background-color: #212e26 !important;
+  color: #dce4dc !important;
+  border-color: #35473c !important;
+}
+
+.wildline-map .leaflet-control-zoom a:hover {
+  background-color: #27372d !important;
+}
+
+.wildline-map .leaflet-control-attribution {
+  background: rgba(24, 34, 28, 0.88) !important;
+  color: #93a398 !important;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 9px;
+}
+
+.wildline-map .leaflet-control-attribution a {
+  color: #b7c9bc !important;
+}
+
+/* Analog-style confidence slider */
+input[type='range'].confidence-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].confidence-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #638d72;
+  border: 3px solid #18221c;
+  box-shadow: 0 0 0 1.5px #89ad95;
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].confidence-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.08);
+}
+
+input[type='range'].confidence-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #638d72;
+  border: 3px solid #18221c;
+  box-shadow: 0 0 0 1.5px #89ad95;
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
