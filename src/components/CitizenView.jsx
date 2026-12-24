@@ -260,21 +260,21 @@ export default function CitizenView({
                 Follow a calm 3-step guide to pin the location and alert the nearest rescue team.
               </p>
 
-              <div className="mt-9 flex flex-col items-center gap-4">
+              <div className="mt-9 flex flex-col items-center gap-3.5">
                 <button
                   type="button"
                   onClick={() => openReport(null)}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#638D72] px-8 py-3.5 text-sm font-semibold text-[#111A14] transition-colors hover:bg-[#77A387]"
+                  className="group/cta inline-flex min-w-[248px] items-center justify-center gap-2.5 rounded-2xl border border-[#9AC2A8]/40 bg-gradient-to-b from-[#6F9B7E] to-[#557E63] px-9 py-4 text-base font-semibold tracking-[0.01em] text-[#EBF2EC] shadow-[0_12px_32px_rgba(99,141,114,0.22),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#79A688] hover:to-[#5E896D] hover:shadow-[0_16px_38px_rgba(99,141,114,0.32),inset_0_1px_0_rgba(255,255,255,0.26)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9AC2A8]/70 active:scale-[0.98] sm:text-lg"
                 >
                   <span>Report Sighting</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover/cta:translate-x-1 group-focus-visible/cta:translate-x-1" />
                 </button>
 
                 <a
                   href="tel:112"
-                  className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.04em] text-[#93A398] transition-colors hover:text-[#DCE4DC]"
+                  className="inline-flex items-center gap-1.5 font-mono text-[10.5px] tracking-[0.04em] text-[#93A398]/80 transition-colors hover:text-[#DCE4DC]"
                 >
-                  <PhoneCall className="h-3 w-3 text-[#B86B66]" />
+                  <PhoneCall className="h-3 w-3 text-[#B86B66]/85" />
                   <span>Emergency fallback: 112 / 1962</span>
                 </a>
               </div>
